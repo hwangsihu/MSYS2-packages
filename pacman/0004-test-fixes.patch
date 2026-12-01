@@ -1,4 +1,4 @@
-From 0d6fcafb95f85d7c40b0127840a1a6736fd14d9e Mon Sep 17 00:00:00 2001
+From fd7bf5a1b8020d42cb1d91626386f77af1181746 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Tue, 28 Feb 2023 20:30:50 +0100
 Subject: [PATCH 04/N] test fixes
@@ -8,10 +8,10 @@ Subject: [PATCH 04/N] test fixes
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/test/pacman/pmtest.py b/test/pacman/pmtest.py
-index f5f033f..da2041b 100644
+index 07d6f94..ba896e8 100644
 --- a/test/pacman/pmtest.py
 +++ b/test/pacman/pmtest.py
-@@ -297,8 +297,10 @@ class pmtest(object):
+@@ -298,8 +298,10 @@ class pmtest(object):
          # Change to the tmp dir before running pacman, so that local package
          # archives are made available more easily.
          time_start = time.time()

@@ -1,4 +1,4 @@
-From b9a541124a85c8954147de3c1716dfb1e33b2357 Mon Sep 17 00:00:00 2001
+From 5e165f7e4f8c23e4677e688b0a304e7bc7f92291 Mon Sep 17 00:00:00 2001
 From: Christopher Degawa <ccom@randomderp.com>
 Date: Wed, 18 Aug 2021 10:00:26 -0500
 Subject: [PATCH 22/N] pacman.c: handle cr on stdin as well
@@ -23,10 +23,10 @@ Signed-off-by: Christopher Degawa <ccom@randomderp.com>
  1 file changed, 6 insertions(+)
 
 diff --git a/src/pacman/pacman.c b/src/pacman/pacman.c
-index 3a25442..46c8ef8 100644
+index 4cf9782..b3f77ff 100644
 --- a/src/pacman/pacman.c
 +++ b/src/pacman/pacman.c
-@@ -1187,6 +1187,12 @@ int main(int argc, char *argv[])
+@@ -1246,6 +1246,12 @@ int main(int argc, char *argv[])
  				if(line[nread - 1] == '\n') {
  					/* remove trailing newline */
  					line[nread - 1] = '\0';

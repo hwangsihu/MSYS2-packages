@@ -1,7 +1,7 @@
-From 612777d1e6f196517c1db62454e952ddad14b260 Mon Sep 17 00:00:00 2001
+From 5433eefb6ef37e0c2a8871385f801bc293046a6a Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Wed, 16 Jul 2025 11:07:34 +0200
-Subject: [PATCH 34/N] pacman-key: disable WKD by default
+Subject: [PATCH 28/N] pacman-key: disable WKD by default
 
 We don't use WKD and it leads to unavoidable error messages
 when --refresh-keys is used, for example on the first startup,
@@ -16,7 +16,7 @@ Fixes #27
  1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/scripts/pacman-key.sh.in b/scripts/pacman-key.sh.in
-index 85ceda9..1d14e7b 100644
+index e48429d..26563a4 100644
 --- a/scripts/pacman-key.sh.in
 +++ b/scripts/pacman-key.sh.in
 @@ -53,6 +53,9 @@ USE_COLOR='y'
@@ -29,7 +29,7 @@ index 85ceda9..1d14e7b 100644
  usage() {
  	printf "pacman-key (pacman) %s\n" ${myver}
  	echo
-@@ -529,11 +532,16 @@ receive_keys() {
+@@ -521,11 +524,16 @@ receive_keys() {
  
  	(( ${#keyids[*]}+${#emails[*]} > 0 )) || exit 1
  
@@ -47,7 +47,7 @@ index 85ceda9..1d14e7b 100644
  	fi
  
  	if (( ${#keyids[*]} > 0 )) && ! "${GPG_PACMAN[@]}" --recv-keys "${keyids[@]}" ; then
-@@ -564,7 +572,7 @@ refresh_keys() {
+@@ -556,7 +564,7 @@ refresh_keys() {
  
  		# first try looking up the key in a WKD (only works by email address)
  		for email in "${emails[@]}"; do

@@ -1,4 +1,4 @@
-From a4a50b45d8e599c966a0f257cad5cf88ea010c5d Mon Sep 17 00:00:00 2001
+From 9ed13681a391829efdac43a322e18e0d4b1107d6 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Tue, 28 Feb 2023 20:30:09 +0100
 Subject: [PATCH 02/N] makepkg: build env export
@@ -9,10 +9,10 @@ this should be moved to the other exports really..
  1 file changed, 3 insertions(+)
 
 diff --git a/scripts/makepkg.sh.in b/scripts/makepkg.sh.in
-index 44025e6..6d65902 100644
+index 4ad0f9a..5b1d45d 100644
 --- a/scripts/makepkg.sh.in
 +++ b/scripts/makepkg.sh.in
-@@ -1343,6 +1343,9 @@ fi
+@@ -1357,6 +1357,9 @@ fi
  mkdir -p "$srcdir"
  chmod a-s "$srcdir"
  

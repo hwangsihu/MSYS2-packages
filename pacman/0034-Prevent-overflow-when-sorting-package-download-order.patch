@@ -1,0 +1,37 @@
+From 36b61c135c7a55dad97352ab981f6f6be038247f Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Sun, 25 Jan 2026 22:48:39 +1000
+Subject: [PATCH 34/N] Prevent overflow when sorting package download order
+
+When comparing the package download size, the difference is cast to an
+int. This results in an integer overflow for very large packages.
+
+Return -1, 0, or 1 to indicate relative size to avoid the overflow.
+
+Fixes #305.
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+---
+ lib/libalpm/dload.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/lib/libalpm/dload.c b/lib/libalpm/dload.c
+index 62c7379..87b3df6 100644
+--- a/lib/libalpm/dload.c
++++ b/lib/libalpm/dload.c
+@@ -825,11 +825,14 @@ cleanup:
+ static int compare_dload_payload_sizes(const void *left_ptr, const void *right_ptr)
+ {
+ 	struct dload_payload *left, *right;
++	off_t diff;
+ 
+ 	left = (struct dload_payload *) left_ptr;
+ 	right = (struct dload_payload *) right_ptr;
+ 
+-	return right->max_size - left->max_size;
++	diff = right->max_size - left->max_size;
++
++	return (diff < 0) ? -1 : (diff > 0) ? 1 : 0;
+ }
+ 
+ /* Returns -1 if an error happened for a required file

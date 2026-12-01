@@ -1,4 +1,4 @@
-From 16ee7ffdfa339a6edeb98c549f80ee609474cc21 Mon Sep 17 00:00:00 2001
+From 6a3804bbb3d23949b2154cdee753d2de4e6c5175 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Sat, 10 Sep 2022 11:39:35 +0200
 Subject: [PATCH 24/N] Make lint_pkgbuild opt-in via MAKEPKG_LINT_PKGBUILD=1
@@ -17,28 +17,23 @@ msys/tar (1 package)
 * 10.2 seconds with linting
 * 2 seconds without
 
-This changes the default to not lint the PKGBUILD and adds a
-MAKEPKG_LINT_PKGBUILD env var that can be used to enable linting.
+This changes the default of MAKEPKG_LINT_PKGBUILD to not lint the
+PKGBUILD. MAKEPKG_LINT_PKGBUILD=1 can be used to enable linting.
 We can for example enable this in CI.
 ---
- scripts/makepkg.sh.in | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ scripts/makepkg.sh.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/scripts/makepkg.sh.in b/scripts/makepkg.sh.in
-index 7e30bc2..2e2c3b6 100644
+index df9262d..9f3ec2b 100644
 --- a/scripts/makepkg.sh.in
 +++ b/scripts/makepkg.sh.in
-@@ -1127,8 +1127,11 @@ fi
+@@ -79,7 +79,7 @@ SPLITPKG=0
+ SOURCEONLY=0
+ VERIFYSOURCE=0
  
- pkgbase=${pkgbase:-${pkgname[0]}}
+-MAKEPKG_LINT_PKGBUILD=${MAKEPKG_LINT_PKGBUILD:-1}
++MAKEPKG_LINT_PKGBUILD=${MAKEPKG_LINT_PKGBUILD:-0}
  
--# check the PKGBUILD for some basic requirements
--lint_pkgbuild || exit $E_PKGBUILD_ERROR
-+# MSYS2: lint_pkgbuild is very slow with cygwin bash, so make it opt-in
-+if (( MAKEPKG_LINT_PKGBUILD )); then
-+	# check the PKGBUILD for some basic requirements
-+	lint_pkgbuild || exit $E_PKGBUILD_ERROR
-+fi
+ PACMAN_OPTS=()
  
- if (( !SOURCEONLY && !PRINTSRCINFO )); then
- 	merge_arch_attrs

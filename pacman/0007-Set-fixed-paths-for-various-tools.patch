@@ -1,4 +1,4 @@
-From 8ad28ab4add33ed8fde069e2b601b174db6fd76d Mon Sep 17 00:00:00 2001
+From 8b16ff147121b266fbf49d6c11069af7ed0f1ce3 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Tue, 28 Feb 2023 20:39:11 +0100
 Subject: [PATCH 07/N] Set fixed paths for various tools
@@ -66,7 +66,7 @@ index 0000000..e3a06bc
 +  done
 +fi
 diff --git a/scripts/pacman-db-upgrade.sh.in b/scripts/pacman-db-upgrade.sh.in
-index 166da96..899abd8 100644
+index 4fa2174..700fb0e 100644
 --- a/scripts/pacman-db-upgrade.sh.in
 +++ b/scripts/pacman-db-upgrade.sh.in
 @@ -80,9 +80,13 @@ resolve_dir() {
@@ -95,7 +95,7 @@ index 166da96..899abd8 100644
  # do not let pacman run while we do this
  touch "$lockfile"
 diff --git a/scripts/pacman-key.sh.in b/scripts/pacman-key.sh.in
-index cbf3be3..5ff54a4 100644
+index 84d2530..eada526 100644
 --- a/scripts/pacman-key.sh.in
 +++ b/scripts/pacman-key.sh.in
 @@ -30,6 +30,7 @@ MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-'@libmakepkgdir@'}
@@ -106,7 +106,7 @@ index cbf3be3..5ff54a4 100644
  
  # Options
  ADD=0
-@@ -433,7 +434,7 @@ import_trustdb() {
+@@ -425,7 +426,7 @@ import_trustdb() {
  	local ret=0
  	for importdir in "$@"; do
  		if [[ -f "${importdir}/trustdb.gpg" ]]; then
@@ -115,7 +115,7 @@ index cbf3be3..5ff54a4 100644
  				"${GPG_PACMAN[@]}" --import-ownertrust -
  			if (( PIPESTATUS )); then
  				error "$(gettext "%s could not be imported.")" "${importdir}/trustdb.gpg"
-@@ -616,10 +617,14 @@ updatedb() {
+@@ -608,10 +609,14 @@ updatedb() {
  	fi
  }
  
@@ -134,10 +134,10 @@ index cbf3be3..5ff54a4 100644
  fi
  
 diff --git a/scripts/repo-add.sh.in b/scripts/repo-add.sh.in
-index 9d60375..c4af51b 100644
+index 5e529db..1522fc0 100644
 --- a/scripts/repo-add.sh.in
 +++ b/scripts/repo-add.sh.in
-@@ -49,6 +49,7 @@ DB_MODIFIED=0
+@@ -50,6 +50,7 @@ WAIT_LOCK=0
  source "$MAKEPKG_LIBRARY"/util/compress.sh
  source "$MAKEPKG_LIBRARY"/util/message.sh
  source "$MAKEPKG_LIBRARY"/util/parseopts.sh
@@ -145,7 +145,7 @@ index 9d60375..c4af51b 100644
  
  # ensure we have a sane umask set
  umask 0022
-@@ -566,9 +567,13 @@ clean_up() {
+@@ -591,9 +592,13 @@ clean_up() {
  # PROGRAM START
  
  # determine whether we have gettext; make it a no-op if we do not

@@ -1,4 +1,4 @@
-From 1922afb088a7496804363bc47e63535202992f8a Mon Sep 17 00:00:00 2001
+From a3483a8f0f4c5247b1cca894ee84ee182dbf4890 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Fri, 21 May 2021 22:53:34 +0200
 Subject: [PATCH 12/N] Remove ldconfig
@@ -11,18 +11,17 @@ Subject: [PATCH 12/N] Remove ldconfig
  test/pacman/meson.build          |  4 ----
  test/pacman/pactest.py           |  4 ----
  test/pacman/pmtest.py            |  8 +-------
- test/pacman/tests/TESTS          |  3 ---
  test/pacman/tests/ldconfig001.py |  9 ---------
  test/pacman/tests/ldconfig002.py | 13 -------------
  test/pacman/tests/ldconfig003.py |  9 ---------
- 11 files changed, 15 insertions(+), 54 deletions(-)
+ 10 files changed, 15 insertions(+), 51 deletions(-)
  delete mode 100755 test/pacman/ldconfig.stub
  delete mode 100644 test/pacman/tests/ldconfig001.py
  delete mode 100644 test/pacman/tests/ldconfig002.py
  delete mode 100644 test/pacman/tests/ldconfig003.py
 
 diff --git a/lib/libalpm/add.c b/lib/libalpm/add.c
-index e08ff84..c21c884 100644
+index 87d6b50..4b92729 100644
 --- a/lib/libalpm/add.c
 +++ b/lib/libalpm/add.c
 @@ -657,7 +657,10 @@ static int commit_single_pkg(alpm_handle_t *handle, alpm_pkg_t *newpkg,
@@ -61,10 +60,10 @@ index e08ff84..c21c884 100644
  	return ret;
  }
 diff --git a/lib/libalpm/remove.c b/lib/libalpm/remove.c
-index f44eac7..48c6def 100644
+index 1ae7ab1..e8b2f1f 100644
 --- a/lib/libalpm/remove.c
 +++ b/lib/libalpm/remove.c
-@@ -767,18 +767,22 @@ int _alpm_remove_packages(alpm_handle_t *handle, int run_ldconfig)
+@@ -781,18 +781,22 @@ int _alpm_remove_packages(alpm_handle_t *handle, int run_ldconfig)
  		if(_alpm_remove_single_package(handle, pkg, NULL,
  					targ_count, pkg_count) == -1) {
  			handle->pm_errno = ALPM_ERR_TRANS_ABORT;
@@ -88,10 +87,10 @@ index f44eac7..48c6def 100644
  	return ret;
  }
 diff --git a/lib/libalpm/util.c b/lib/libalpm/util.c
-index 83160f0..95f30a4 100644
+index 6739161..6004333 100644
 --- a/lib/libalpm/util.c
 +++ b/lib/libalpm/util.c
-@@ -794,6 +794,7 @@ cleanup:
+@@ -813,6 +813,7 @@ cleanup:
  	return retval;
  }
  
@@ -99,7 +98,7 @@ index 83160f0..95f30a4 100644
  /** Run ldconfig in a chroot.
   * @param handle the context handle
   * @return 0 on success, 1 on error
-@@ -817,6 +818,7 @@ int _alpm_ldconfig(alpm_handle_t *handle)
+@@ -836,6 +837,7 @@ int _alpm_ldconfig(alpm_handle_t *handle)
  
  	return 0;
  }
@@ -118,7 +117,7 @@ index d261a04..0000000
 -# Simply appends a line to /etc/ld.so.cache if called.
 -echo "ldconfig called" >> /etc/ld.so.cache
 diff --git a/test/pacman/meson.build b/test/pacman/meson.build
-index c26ce0f..5653b1c 100644
+index 81090c6..35ecd8d 100644
 --- a/test/pacman/meson.build
 +++ b/test/pacman/meson.build
 @@ -80,9 +80,6 @@ pacman_tests = [
@@ -131,7 +130,7 @@ index c26ce0f..5653b1c 100644
    'tests/mode001.py',
    'tests/mode002.py',
    'tests/mode003.py',
-@@ -359,7 +356,6 @@ foreach input : pacman_tests
+@@ -358,7 +355,6 @@ foreach input : pacman_tests
      join_paths(meson.current_source_dir(), 'pactest.py'),
      '--scriptlet-shell', get_option('scriptlet-shell'),
      '--bindir', meson.project_build_root(),
@@ -140,7 +139,7 @@ index c26ce0f..5653b1c 100644
      join_paths(meson.current_source_dir(), input)
    ]
 diff --git a/test/pacman/pactest.py b/test/pacman/pactest.py
-index c6add23..d9f0445 100755
+index d775fe1..3b9ef44 100755
 --- a/test/pacman/pactest.py
 +++ b/test/pacman/pactest.py
 @@ -104,9 +104,6 @@ def create_parser():
@@ -162,24 +161,24 @@ index c6add23..d9f0445 100755
      env.config["nls"] = not opts.missing_nls
      env.config["curl"] = not opts.missing_curl
 diff --git a/test/pacman/pmtest.py b/test/pacman/pmtest.py
-index 47a7cf4..742db1a 100644
+index bacd986..b120157 100644
 --- a/test/pacman/pmtest.py
 +++ b/test/pacman/pmtest.py
-@@ -134,12 +134,10 @@ class pmtest(object):
-         logdir = os.path.join(self.root, os.path.dirname(util.LOGFILE))
+@@ -135,12 +135,10 @@ class pmtest(object):
          etcdir = os.path.join(self.root, os.path.dirname(util.PACCONF))
+         hookdir = os.path.join(self.root, util.PM_HOOKDIR)
          bindir = os.path.join(self.root, "bin")
 -        ldconfig = os.path.basename(pacman["ldconfig"])
 -        ldconfigdir = os.path.join(self.root, os.path.dirname(pacman["ldconfig"][1:]))
          shell = pacman["scriptlet-shell"][1:]
          shelldir = os.path.join(self.root, os.path.dirname(shell))
-         sys_dirs = [dbdir, cachedir, syncdir, tmpdir, logdir, etcdir, bindir,
+         sys_dirs = [dbdir, cachedir, syncdir, tmpdir, logdir, etcdir, hookdir, bindir,
 -                    ldconfigdir, shelldir]
 +                    shelldir]
          for sys_dir in sys_dirs:
              if not os.path.isdir(sys_dir):
                  vprint("\t%s" % sys_dir[len(self.root)+1:])
-@@ -148,10 +146,6 @@ class pmtest(object):
+@@ -149,10 +147,6 @@ class pmtest(object):
          shutil.copy("/bin/sh", bindir)
          if shell != "bin/sh":
              shutil.copy("/bin/sh", os.path.join(self.root, shell))
@@ -190,20 +189,6 @@ index 47a7cf4..742db1a 100644
  
          # Configuration file
          vprint("    Creating configuration file")
-diff --git a/test/pacman/tests/TESTS b/test/pacman/tests/TESTS
-index 74c8f67..b29181b 100644
---- a/test/pacman/tests/TESTS
-+++ b/test/pacman/tests/TESTS
-@@ -78,9 +78,6 @@ TESTS += test/pacman/tests/ignore005.py
- TESTS += test/pacman/tests/ignore006.py
- TESTS += test/pacman/tests/ignore007.py
- TESTS += test/pacman/tests/ignore008.py
--TESTS += test/pacman/tests/ldconfig001.py
--TESTS += test/pacman/tests/ldconfig002.py
--TESTS += test/pacman/tests/ldconfig003.py
- TESTS += test/pacman/tests/mode001.py
- TESTS += test/pacman/tests/mode002.py
- TESTS += test/pacman/tests/mode003.py
 diff --git a/test/pacman/tests/ldconfig001.py b/test/pacman/tests/ldconfig001.py
 deleted file mode 100644
 index a97f28c..0000000

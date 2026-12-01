@@ -1,4 +1,4 @@
-From 33df2e9e8136441da456af839cda3460ec5f02b7 Mon Sep 17 00:00:00 2001
+From 59be1627e07f8f4ec3483e77d77decca1ec9b578 Mon Sep 17 00:00:00 2001
 From: Johannes Schindelin <johannes.schindelin@gmx.de>
 Date: Thu, 29 Jun 2017 11:54:48 +0200
 Subject: [PATCH 14/N] makepkg: avoid creating .tar files with extended
@@ -23,10 +23,10 @@ Signed-off-by: Johannes Schindelin <johannes.schindelin@gmx.de>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/scripts/makepkg.sh.in b/scripts/makepkg.sh.in
-index 6eefa98..cf3cdcd 100644
+index 56399ac..672ecf0 100644
 --- a/scripts/makepkg.sh.in
 +++ b/scripts/makepkg.sh.in
-@@ -607,7 +607,7 @@ create_package() {
+@@ -605,7 +605,7 @@ create_package() {
  	msg2 "$(gettext "Compressing package...")"
  	# TODO: Maybe this can be set globally for robustness
  	shopt -s -o pipefail

@@ -1,4 +1,4 @@
-From bd791d61f176bbd50f8d3a47a69c25f1d6fc34b0 Mon Sep 17 00:00:00 2001
+From f24efb5042dbd3c6cc7a1558281c019cfffcf794 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Mon, 27 Feb 2023 18:36:48 +0100
 Subject: [PATCH 10/N] makepkg: lint_package: Warn on package files
@@ -9,7 +9,7 @@ Subject: [PATCH 10/N] makepkg: lint_package: Warn on package files
  1 file changed, 8 insertions(+)
 
 diff --git a/scripts/libmakepkg/lint_package/build_references.sh.in b/scripts/libmakepkg/lint_package/build_references.sh.in
-index 5aea78f..a941e2f 100644
+index 1c14ed8..aca8918 100644
 --- a/scripts/libmakepkg/lint_package/build_references.sh.in
 +++ b/scripts/libmakepkg/lint_package/build_references.sh.in
 @@ -37,5 +37,13 @@ warn_build_references() {

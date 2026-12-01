@@ -1,0 +1,50 @@
+From 3162bcc8fec354689216c5b72c8f896342653bd7 Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Thu, 11 Dec 2025 23:13:43 +1000
+Subject: [PATCH 30/N] Partially revert resolving paths in pacman.conf
+
+For the CacheDir and HookDir options, multiple paths can be specified
+on a single line (separated by a space). The resolving of paths does
+not handle multiple entries and causes failures. Additional, directories
+in CacheDir are created by libalpm if they do not exist, and this is
+not accounted for when realpath fails due to a non-exisiting directory.
+
+"Fixes" #289 and #292.
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+(cherry picked from commit de68378f9c8e60963b76abdc770900b0e16a6cf4)
+---
+ src/pacman/conf.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/pacman/conf.c b/src/pacman/conf.c
+index 56697ce..e391735 100644
+--- a/src/pacman/conf.c
++++ b/src/pacman/conf.c
+@@ -653,19 +653,26 @@ static int _parse_options(const char *key, char *value,
+ 		} else if(strcmp(key, "HoldPkg") == 0) {
+ 			setrepeatingoption(value, "HoldPkg", &(config->holdpkg));
+ 		} else if(strcmp(key, "CacheDir") == 0) {
++			/* FIXME - fails when multiple paths are specified on one line (#289)
++			   FIXME - fails when directory does not exist (#292)
+ 			char *path = resolve_path(value, "CacheDir");
+ 			if(path != NULL) {
+ 				setrepeatingoption(path, "CacheDir", &(config->cachedirs));
+ 			} else {
+ 				return 1;
+ 			}
++			*/
++			setrepeatingoption(value, "CacheDir", &(config->cachedirs));
+ 		} else if(strcmp(key, "HookDir") == 0) {
++			/* FIXME - fails when multiple paths are specified on one line (#289)
+ 			char *path = resolve_path(value, "HookDir");
+ 			if(path != NULL) {
+ 				setrepeatingoption(path, "HookDir", &(config->hookdirs));
+ 			} else {
+ 				return 1;
+ 			}
++			*/
++			setrepeatingoption(value, "HookDir", &(config->hookdirs));
+ 		} else if(strcmp(key, "Architecture") == 0) {
+ 			alpm_list_t *i, *arches = NULL;
+ 			setrepeatingoption(value, "Architecture", &arches);

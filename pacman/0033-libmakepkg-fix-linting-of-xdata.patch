@@ -1,0 +1,24 @@
+From 30493941d59860af2b898fdd906f1e46f971dc4a Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Wed, 7 Jan 2026 21:30:47 +1000
+Subject: [PATCH 33/N] libmakepkg: fix linting of xdata
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+(cherry picked from commit 2979f35840f1adbb04fee2d224d114a079c0e803)
+---
+ scripts/libmakepkg/lint_pkgbuild/xdata.sh.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/libmakepkg/lint_pkgbuild/xdata.sh.in b/scripts/libmakepkg/lint_pkgbuild/xdata.sh.in
+index 1ab77ad..a1d18b0 100644
+--- a/scripts/libmakepkg/lint_pkgbuild/xdata.sh.in
++++ b/scripts/libmakepkg/lint_pkgbuild/xdata.sh.in
+@@ -39,7 +39,7 @@ lint_xdata() {
+ 		key="${entry%%=*}"
+ 		value="${entry##*=}"
+ 
+-		if [[ "${entry}" == "${key}=${value}" ]]; then
++		if [[ "${entry}" != "${key}=${value}" ]]; then
+ 			# Entries must contain exactly one equal sign.
+ 			error "$(gettext "%s array: Entries must contain exactly one equal sign, e.g. key=value.")" "xdata"
+ 			ret=1

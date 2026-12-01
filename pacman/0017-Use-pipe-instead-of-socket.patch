@@ -1,4 +1,4 @@
-From 9336f25f1c529d370e66d4b34500f89bb5a0af01 Mon Sep 17 00:00:00 2001
+From c4cd402d8de886eccc4644e38fc0434cce9317e8 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Fri, 21 May 2021 22:56:23 +0200
 Subject: [PATCH 17/N] Use pipe instead of socket
@@ -8,20 +8,20 @@ Subject: [PATCH 17/N] Use pipe instead of socket
  1 file changed, 26 insertions(+)
 
 diff --git a/lib/libalpm/util.c b/lib/libalpm/util.c
-index 95f30a4..f09077c 100644
+index 6004333..02555a4 100644
 --- a/lib/libalpm/util.c
 +++ b/lib/libalpm/util.c
-@@ -30,7 +30,9 @@
+@@ -31,7 +31,9 @@
  #include <errno.h>
  #include <limits.h>
  #include <sys/wait.h>
 +#ifndef __MSYS__
  #include <sys/socket.h>
 +#endif
+ #include <sys/types.h>
  #include <fcntl.h>
  #include <fnmatch.h>
- #include <poll.h>
-@@ -471,6 +473,9 @@ static int _alpm_chroot_write_to_child(alpm_handle_t *handle, int fd,
+@@ -492,6 +494,9 @@ static int _alpm_chroot_write_to_child(alpm_handle_t *handle, int fd,
  		_alpm_cb_io out_cb, void *cb_ctx)
  {
  	ssize_t nwrite;
@@ -31,7 +31,7 @@ index 95f30a4..f09077c 100644
  
  	if(*buf_size == 0) {
  		/* empty buffer, ask the callback for more */
-@@ -480,7 +485,20 @@ static int _alpm_chroot_write_to_child(alpm_handle_t *handle, int fd,
+@@ -501,7 +506,20 @@ static int _alpm_chroot_write_to_child(alpm_handle_t *handle, int fd,
  		}
  	}
  
@@ -52,7 +52,7 @@ index 95f30a4..f09077c 100644
  
  	if(nwrite != -1) {
  		/* write was successful, remove the written data from the buffer */
-@@ -618,13 +636,21 @@ int _alpm_run_chroot(alpm_handle_t *handle, const char *cmd, char *const argv[],
+@@ -637,13 +655,21 @@ int _alpm_run_chroot(alpm_handle_t *handle, const char *cmd, char *const argv[],
  	/* Flush open fds before fork() to avoid cloning buffers */
  	fflush(NULL);
  

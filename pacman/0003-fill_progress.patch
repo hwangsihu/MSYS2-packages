@@ -1,4 +1,4 @@
-From 2e757c243eef7f6a8c4befdbbb38b2737f35abad Mon Sep 17 00:00:00 2001
+From 806e85618c3c7a62cd202708c668bb3d5c5049a5 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Tue, 28 Feb 2023 20:30:40 +0100
 Subject: [PATCH 03/N] fill_progress
@@ -8,7 +8,7 @@ Subject: [PATCH 03/N] fill_progress
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/src/pacman/callback.c b/src/pacman/callback.c
-index 76527e4..5d2de3f 100644
+index 7787476..7c9c3e8 100644
 --- a/src/pacman/callback.c
 +++ b/src/pacman/callback.c
 @@ -152,8 +152,11 @@ static int64_t get_update_timediff(int first_call)

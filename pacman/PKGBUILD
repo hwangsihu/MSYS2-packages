@@ -3,8 +3,8 @@
 # Contributor: Ray Donnelly <mingw.android@gmail.com>
 
 pkgname=pacman
-pkgver=6.1.0
-pkgrel=31
+pkgver=7.1.0
+pkgrel=1
 pkgdesc="A library-based package manager with dependency support (MSYS2 port)"
 arch=('i686' 'x86_64')
 url="https://www.archlinux.org/pacman/"
@@ -44,7 +44,7 @@ backup=(
   'etc/makepkg.conf'
   'etc/makepkg_mingw.conf'
 )
-_commit='e3dc296ba35d5039775c6e53decc7296b3bce396'
+_commit='5683f8477a0afcc6b331766175a83445b2dcfe89'
 _patches=(
   0001-makepkg-clean-up-more-things.patch
   0002-makepkg-build-env-export.patch
@@ -72,14 +72,15 @@ _patches=(
   0024-Make-lint_pkgbuild-opt-in-via-MAKEPKG_LINT_PKGBUILD-.patch
   0025-pacman-key-pass-allow-weak-key-signatures-during-imp.patch
   0026-Disable-autodep-scripts.patch
-  0027-Fix-read-after-free-issue-parsing-config-files.patch
-  0028-Fetch-signature-and-database-from-the-same-URL.patch
-  0029-libmakepkg-remove-MAKEFLAGS-from-buildenv_vars.patch
-  0030-libmakepkg-do-not-unset-CHOST-with-buildflags.patch
-  0031-repo-add-unconditionally-create-the-database-if-it-i.patch
-  0032-Translate-MSYS2-specific-messages-into-Japanese.patch
-  0033-fixup-Core-update.patch
-  0034-pacman-key-disable-WKD-by-default.patch
+  0027-Translate-MSYS2-specific-messages-into-Japanese.patch
+  0028-pacman-key-disable-WKD-by-default.patch
+  0029-Add-disable-sandbox-options-to-parseargs.patch
+  0030-Partially-revert-resolving-paths-in-pacman.conf.patch
+  0031-makepkg-fix-generation-of-allsource-packages-with-VC.patch
+  0032-repo-add-prevent-package-file-deletion-with-R-is-rea.patch
+  0033-libmakepkg-fix-linting-of-xdata.patch
+  0034-Prevent-overflow-when-sorting-package-download-order.patch
+  0035-Revert-libmakepkg-remove-python-hashseed-handling.patch
 )
 source=(
   pacman::git+https://gitlab.archlinux.org/pacman/pacman.git#commit=${_commit}
@@ -99,50 +100,51 @@ validpgpkeys=(
   '6645B0A8C7005E78DB1D7864F99FFE0FEAE999BD' # Allan McRae <allan@archlinux.org>
   'B8151B117037781095514CA7BBDFFC92306B1121' # Andrew Gregory (pacman) <andrew@archlinux.org>
 )
-sha256sums=('803cba087e713a59866797747c3c63abbc0e4354c45cc2c0467d11e78364d66f'
+sha256sums=('74cfd4b6d2b10c742f5a4a7cdaeffb01405ab897b11b80681a9063245113a308'
             '0f25288c70ade80c7fac57d3149209b64a7ba23f00232b7e42103f6330b0c1c0'
-            '891aab7a2e143a46f61c2a4ad3c353110945473ad7002bdfd5efee05d4002ca7'
-            'd4c772003d0d207e5dedf7ee9f91dab1ba3b2937e6eb44e61b7eaac7c46802e2'
+            '112d21492e16dd399dd1b0d36c00ac5813045e27c3167502dcd744b3fdb782bc'
+            '0631cb4c80a0357bf4cebcbcba0ebedb2c44eb423befc7246a813e437e70a370'
             'be00892dccfa4806cb2e0ca1a647251d1fee354fd25500beb3173ff6affc1046'
             '15d9f8c83e4ca451199b321289096ed1d6f63f7d29109597cb9fa0f9b1efcfb6'
             '09d5073b03e2def2eeb87526904eba990bb05b503623199fa4188c3a4684b314'
             '96d7dfa9f17424918f4efbec2c08b6cc7aa31616324382be7483b96d7559e119'
             '274e5dc04f8213c170da2c15ffaad216846ae047a7f21a34156d64f12ce75677'
             '906b5558f5158143dfee2140a7ee464594a90c58622079f2b51a42d1db425d83'
-            '167e9ffe59e55fb07d47e0c9a4bddd9d967c50ec2c8711a0a0bbe4b184fc8b0f'
-            '1021dc5950ff9f9efac795688c4b53a1d3cda42b0f270ee755a038bbcf9eccab'
-            'af0c734c6efa167bdd9505f0cf8d5d85a8d535a5062a69b6e38473bb43b37aff'
-            '635a83766a0cdf47cfc51b648b80ceea1d05cfa664f44785caaeef93681f08bf'
-            'ce5e0b89b5054f561585ab1e14ab9c160319def3e5249495d883492edb3341f4'
-            '76a3764b5e556b5d68d2b56776082db45e00a9571e1ba6f53a1e4a2041f7d818'
-            '69c4fd8cd0322dbdbe99cdb41020222ed84fbeda24781b39eaa154703b64a3fa'
-            '7b699981a007c6c3acea5950db4ddee9c2c488083cd4266793d8b22d1843ebc7'
-            '53811beed6feaacb0c5ebd7c1e4dcc6de4dde5c06e4d027bdd3ba85bc40a2926'
-            '088a3f80ee0c81b9ca02ad83a35a1f45f86e85d37243e1f0ed521caee191ceab'
-            'e7b11b8c847b3a4b7062026b73b97561b2a92c60d746e509acace63c65e29ee1'
-            'd1432a11149402601d0542b8b9b61b0987714099eeaf18744d4ef5986e49f4d9'
-            '09e8c61dc9622cdee94e4ad857675e6408953db3ca60a33288eb5404ad9937eb'
-            '87fd787dbd11a7d3472828b1be3d1c283bd177831fcc4d39e8e52592e2c88afc'
-            '0a5e65369539ee2fae3856e961609dbabef765fd0db41c61cfe8aa36dcafdd40'
-            'c2ce3f1c4926073bcfd99e60be2b5c674f1e91cc1e1ddde33ab3d3b9470e964d'
-            '5f40e2dab8459e69d36ad1fba2ee5b5bbdc487f7f4aa4acd052359b41fb1e3e9'
-            '9e10f39679b2a047e0eff6da1cd4027b556bdac3106cc1cf0f5fec30cccb7ba7'
-            '907c8e4c534cab259f7cc737eb43809c76d1d37514e9ae42efd77d5b74993215'
-            '9331939cbb5f7b698855343186e28f1e3e6ecde16b3b63fceb0b030bcbda9eb0'
-            'b1a374ab70382e20d00b9a7eee498824005f132dbceba8fdab4fd8c56167f3ef'
-            '77b15b3ea34de3f1d0757287192e424fad61b40e2c066da9158cd2659d2b4e93'
-            '3009d2c5c4b497eb3f1fd1ce3c2ee4baa8b6d804a213886286edc128786ad554'
-            '4bfcc39459e422c842f5bb40db35fe212f110233ecb7372cce3cb10577eaf6fe'
-            '9b59b70d8cebd2334f824a6ef6afa685f7301197f1fda7336b95a1ecf772519c'
-            'c221e17ebb8637f92e699f27bbb0995a8d16a80fe583e4f6e84a1c5e4147ae7d'
-            '8439e55bc3fb8e0e2dacffcd45a27762e538fdcbf6e39432773602e4a26dd9fd'
-            '56f660d747241514aee05a497be3924b41d2bf53a0ac77e2d6aee7c718ee7c03'
-            '25229ab3f14460d14b58e37984262e26655110d3b2cdee74b345a3ccb8536cf1'
-            'c4762de7bb589b5ed84f0474e7a2ba8bf3c6447db153099816cba9cf8cf01cee'
-            'f090e9c042c901c52f13a8639577f3a97fcac20fc4f2c21a27e7d9223f5dfe2c'
-            '3de0512e99d5b13ecffd192b019ba2f77e0f238112d2578ae10cbb1cbdd39e47'
-            'd093221c40c9a96e0303f299f5df31f5cd100e83e8ceb9eccaffee07a60ef338'
-            '5a31b6b09db89935664ec3e640e3a24a03c75657c3d61463c0e38f7b7da34339'
+            'aceb3da226986ced42abbfa2ddd2d67701de0a324d91776865d44153e8190dd1'
+            'a8582bfec25e18303fb88b04f30e5ed889de2b2d7710096e6d57c101a6ce49f2'
+            '32d1b9d4b701d876874c3805f0fac978d2efff7b2709bf18ab3b31b9ccdc30d0'
+            '7b382d60780260de25535158efcb22065259215dd7e29970f741a3d3669e62a8'
+            '11c264f79da093a7dbf42952f34188ce0bffbb26056d883553dd006f67b7da96'
+            '43fb429358c322c7a434f35eb68dbfa6e23ffc6828f1c34f7870bbb2534b0a5d'
+            'abd1a303ee15efe0752140fed827e21e4cdab8d776b9358c89fa24fdf43cc9f2'
+            'd1327c47a42d6eb2b25af87fc27cd9776507f2eb35917765837d45179cc3ce1e'
+            '3384d5eaa63b899dd8715e5749b35828f939f4b97bbed973a9d487edb0e904cd'
+            'c86543237012408c372071379108a27a5af1ae528209f38f4e454e9f3ccb8932'
+            '9ce4eb68adcc1790a6c2ac83791f4374a3036e862aff5f2032e99a1e3726d262'
+            '918798d61ab5b9e9becb4c36c23a7e40d623225eee7c4d8548ff2db330886005'
+            'cd71778106ad3da6022ac5a612f7912f08e8f65c0b67bf82c4023f91371df6d6'
+            '58c7efa64821be902abba483131c6a9375ffb985d6dbeb3f5696fa3d41741daf'
+            'c8928bb2ea48f6162192d9adc6a1c82e45c8b11cf157bedb0b90e2053531ca50'
+            '491604cb47bcbfc59f84adbaf5f4295f3196fe46c1549591df086ebd62e5a83e'
+            '92d58a2cf9f126f3cfb5ff0c2b396178bf80b17f15ed4c775c812d845643f2d4'
+            'f983b8c40bec50a468b7f4e90b4656a773d36403323baa2d38e4b11e3ab2f89c'
+            '9a8bb6e2d3af49c8f3a6d1d25cbfd3ac1a2afe87a8817df3ccd539d583863133'
+            'a8e953c558c80a4b1014383caf4721cfdb5a46f8ad19b69f7a5914c5c5fd2e9f'
+            '1b971225c210bae7bc03d35b1e42b7c91344ba7b7f0faef1c7fed274ceb10468'
+            '29a5de9077013f5affe41cff49a8881200c4f785ebf28e6845b5fdec06573d20'
+            'd6bb2147e6c0ac6c43eac281a8a311c8a2db19e29f833328604607fdbb46bdea'
+            '3ee50ff788b017d67f959047039bbb310e826f6768f97bf699d6469e9fd6bd83'
+            'a79aee1da9414449b91e2bc3b0561e3874f3f22f953ea941c1ed7ff0ff3040f1'
+            'adfda8a19043e9cb752904c78f1c9daea849c9c2bc5b3fc4d252e5eb04a0b923'
+            '7fe5cb74a886c146be98c73996ba4684ba1cfa04088232b6b873a2fa5d1a4520'
+            'a03719fcc365754199ed5116d3fc6123083db4ddebabac4d4421d6ccf7008c27'
+            '4698edee94e2149c131a3b2dc373cf153354c5cb3a97e11e837189b1d17022a7'
+            '1e1113d85533ca5a6515ab793ca17f4adfcd7af181799ce3ca39cc7071c1ae7f'
+            '9d00e4c7a6a54a35d92ec5a45cafaa633fb00185e2381fa56a0821572a5b07b3'
+            '0a50c976645bf0703eb73897ee2dc0c390754df26f05383365da264f5bec77dd'
+            'b5babfade04fd74410d46e49a5782649c6b694d996e74e938554d90699949e50'
+            '35a881e0d7e39793d6196e978c0f26f53607eaebc370532562da1045756f2b8d'
+            '9f83bed5d1ec92abbbd382a33a87820e944be90db27bcf8337cb64db9948357b'
             '5865513b59a2b7937f581f66de3163a78b55d6d631489b7bfe6e3ad2953486c6')
 
 apply_git_with_msg() {

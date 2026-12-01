@@ -1,16 +1,16 @@
-From 8ffa3e6af4f107638583a38de3e2276c80f24c5c Mon Sep 17 00:00:00 2001
+From 9de871ff9d1de639cf6fd5bfab2623525c94213a Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Mon, 27 Feb 2023 18:51:05 +0100
 Subject: [PATCH 08/N] makepkg: port staticlibs to Windows
 
 ---
- scripts/libmakepkg/tidy/staticlibs.sh.in | 4 ++--
+ scripts/libmakepkg/tidy/10-staticlibs.sh.in | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/libmakepkg/tidy/staticlibs.sh.in b/scripts/libmakepkg/tidy/staticlibs.sh.in
-index 0315f7f..9d33384 100644
---- a/scripts/libmakepkg/tidy/staticlibs.sh.in
-+++ b/scripts/libmakepkg/tidy/staticlibs.sh.in
+diff --git a/scripts/libmakepkg/tidy/10-staticlibs.sh.in b/scripts/libmakepkg/tidy/10-staticlibs.sh.in
+index 2d24b0a..bb15239 100644
+--- a/scripts/libmakepkg/tidy/10-staticlibs.sh.in
++++ b/scripts/libmakepkg/tidy/10-staticlibs.sh.in
 @@ -35,9 +35,9 @@ tidy_staticlibs() {
  		msg2 "$(gettext "Removing static library files...")"
  		local l

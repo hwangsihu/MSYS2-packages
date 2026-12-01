@@ -1,0 +1,23 @@
+From 3d53350cc59b890ae3c2d78867ee7dea7518197c Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Sun, 2 Nov 2025 11:36:19 +1000
+Subject: [PATCH 29/N] Add disable-sandbox-* options to parseargs
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+---
+ src/pacman/pacman.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/pacman/pacman.c b/src/pacman/pacman.c
+index b3f77ff..b4cf6c2 100644
+--- a/src/pacman/pacman.c
++++ b/src/pacman/pacman.c
+@@ -1035,6 +1035,8 @@ static int parseargs(int argc, char *argv[])
+ 		{"color",      required_argument, 0, OP_COLOR},
+ 		{"disable-download-timeout", no_argument, 0, OP_DISABLEDLTIMEOUT},
+ 		{"disable-sandbox", no_argument, 0, OP_DISABLESANDBOX},
++		{"disable-sandbox-filesystem", no_argument, 0, OP_DISABLESANDBOXFILESYSTEM},
++		{"disable-sandbox-syscalls", no_argument, 0, OP_DISABLESANDBOXSYSCALLS},
+ 		{0, 0, 0, 0}
+ 	};
+ 

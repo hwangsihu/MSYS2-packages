@@ -1,0 +1,62 @@
+From ca504c9576bb668e2fa5af895809ec7d3310d17d Mon Sep 17 00:00:00 2001
+From: Sihu Hwang <129564966+hwangsihu@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 17:51:35 +0900
+Subject: [PATCH 35/N] Revert "libmakepkg: remove python hashseed handling"
+
+This reverts commit fa7a9f748dfed368119a1d6cfbdbeff405a114c4.
+
+Upstream moved this to libmakepkg-dropins, which we do not have, so keep
+exporting PYTHONHASHSEED=0 for reproducible .pyc files.
+---
+ scripts/libmakepkg/reproducible/meson.build  |  1 +
+ scripts/libmakepkg/reproducible/python.sh.in | 29 ++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 scripts/libmakepkg/reproducible/python.sh.in
+
+diff --git a/scripts/libmakepkg/reproducible/meson.build b/scripts/libmakepkg/reproducible/meson.build
+index 6a92a29..995b879 100644
+--- a/scripts/libmakepkg/reproducible/meson.build
++++ b/scripts/libmakepkg/reproducible/meson.build
+@@ -1,6 +1,7 @@
+ libmakepkg_module = 'reproducible'
+ 
+ sources = [
++  'python.sh.in',
+   'source_date_epoch.sh.in',
+ ]
+ 
+diff --git a/scripts/libmakepkg/reproducible/python.sh.in b/scripts/libmakepkg/reproducible/python.sh.in
+new file mode 100644
+index 0000000..5685b7b
+--- /dev/null
++++ b/scripts/libmakepkg/reproducible/python.sh.in
+@@ -0,0 +1,29 @@
++#!/bin/bash
++#
++#   python.sh - creating reproducible python packages
++#
++#   Copyright (c) 2021-2024 Pacman Development Team <pacman-dev@lists.archlinux.org>
++#
++#   This program is free software; you can redistribute it and/or modify
++#   it under the terms of the GNU General Public License as published by
++#   the Free Software Foundation; either version 2 of the License, or
++#   (at your option) any later version.
++#
++#   This program is distributed in the hope that it will be useful,
++#   but WITHOUT ANY WARRANTY; without even the implied warranty of
++#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++#   GNU General Public License for more details.
++#
++#   You should have received a copy of the GNU General Public License
++#   along with this program.  If not, see <http://www.gnu.org/licenses/>.
++#
++
++[[ -n "$LIBMAKEPKG_REPRODUCIBLE_PYTHON_SH" ]] && return
++LIBMAKEPKG_REPRODUCIBLE_PYTHON_SH=1
++
++
++MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-'@libmakepkgdir@'}
++
++
++# disable hash randomization when creating .pyc files
++export PYTHONHASHSEED=0

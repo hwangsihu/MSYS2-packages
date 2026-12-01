@@ -1,17 +1,17 @@
-From 2eabe53cc265d1a8c86e6621b40ca7250747d7bb Mon Sep 17 00:00:00 2001
+From c20f942ca7b240fe150e58b77b7e740859d48dc7 Mon Sep 17 00:00:00 2001
 From: "K.Takata" <kentkt@csc.jp>
 Date: Tue, 18 Jun 2024 13:50:19 +0900
-Subject: [PATCH 32/N] Translate MSYS2 specific messages into Japanese
+Subject: [PATCH 27/N] Translate MSYS2 specific messages into Japanese
 
 ---
  src/pacman/po/ja.po | 24 ++++++++++++++++++++++++
  1 file changed, 24 insertions(+)
 
 diff --git a/src/pacman/po/ja.po b/src/pacman/po/ja.po
-index cf00c7c..63e82e1 100644
+index 1c18927..066c07c 100644
 --- a/src/pacman/po/ja.po
 +++ b/src/pacman/po/ja.po
-@@ -1498,6 +1498,30 @@ msgid "'%s' is a file, did you mean %s instead of %s?\n"
+@@ -1537,6 +1537,30 @@ msgid "'%s' is a file, did you mean %s instead of %s?\n"
  msgstr ""
  "'%s' はファイルです、あなたが行いたいのは %s で %s ではありませんか？\n"
  
@@ -39,6 +39,6 @@ index cf00c7c..63e82e1 100644
 +msgid "terminating MSYS2 processes failed\n"
 +msgstr "MSYS2 プロセスの終了に失敗しました\n"
 +
- #: src/pacman/sync.c:727
+ #: src/pacman/sync.c:729
  #, c-format
  msgid "Starting full system upgrade...\n"

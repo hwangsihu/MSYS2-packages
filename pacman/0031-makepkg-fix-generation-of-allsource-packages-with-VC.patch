@@ -1,0 +1,36 @@
+From 6346d7757b3df7cfab5271546750b7869ba84477 Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Fri, 12 Dec 2025 00:01:30 +1000
+Subject: [PATCH 31/N] makepkg: fix generation of "--allsource" packages with
+ VCS sources
+
+The globbing used to get a list of files to reproducibly include in a
+source package does not recurse through directory symlinks (by design).
+For any VCS source, recursively "copy" the source into the srclinks
+directory for inclusion in the final source package.
+
+Fixes #290
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+(cherry picked from commit fd97639c07a4261a037b1bc427e29c60a7652119)
+---
+ scripts/makepkg.sh.in | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/makepkg.sh.in b/scripts/makepkg.sh.in
+index 9f3ec2b..ac30933 100644
+--- a/scripts/makepkg.sh.in
++++ b/scripts/makepkg.sh.in
+@@ -667,7 +667,11 @@ create_srcpackage() {
+ 			local absfile
+ 			absfile=$(get_filepath "$file") || missing_source_file "$file"
+ 			msg2 "$(gettext "Adding %s...")" "${absfile##*/}"
+-			ln -s "$absfile" "$srclinks/$pkgbase"
++			if [[ ! -d "$absfile" ]]; then
++				ln -s "$absfile" "$srclinks/$pkgbase"
++			else
++				cp -as "$absfile" "$srclinks/$pkgbase"
++			fi
+ 		fi
+ 	done
+ 

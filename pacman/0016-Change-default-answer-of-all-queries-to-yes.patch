@@ -1,4 +1,4 @@
-From bb871d9ce93da8eda3775432f597061dfcc1e99e Mon Sep 17 00:00:00 2001
+From a897892063fcb986fb723dc6522d234dfa3ea96e Mon Sep 17 00:00:00 2001
 From: Eduard Braun <eduard.braun2@gmx.de>
 Date: Sat, 10 Feb 2018 22:39:35 +0100
 Subject: [PATCH 16/N] Change default answer of all queries to yes
@@ -14,10 +14,10 @@ See https://github.com/msys2/MSYS2-packages/issues/1141
  3 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/src/pacman/callback.c b/src/pacman/callback.c
-index 5d2de3f..b7b52bd 100644
+index 7c9c3e8..15cb760 100644
 --- a/src/pacman/callback.c
 +++ b/src/pacman/callback.c
-@@ -467,7 +467,7 @@ void cb_question(void *ctx, alpm_question_t *question)
+@@ -468,7 +468,7 @@ void cb_question(void *ctx, alpm_question_t *question)
  				/* print conflict only if it contains new information */
  				if(strcmp(alpm_pkg_get_name(q->conflict->package1), q->conflict->reason->name) == 0
  						|| strcmp(alpm_pkg_get_name(q->conflict->package2), q->conflict->reason->name) == 0) {
@@ -26,7 +26,7 @@ index 5d2de3f..b7b52bd 100644
  							alpm_pkg_get_name(q->conflict->package1),
  							colstr->faint,
  							alpm_pkg_get_version(q->conflict->package1),
-@@ -478,7 +478,7 @@ void cb_question(void *ctx, alpm_question_t *question)
+@@ -479,7 +479,7 @@ void cb_question(void *ctx, alpm_question_t *question)
  							colstr->nocolor,
  							alpm_pkg_get_name(q->conflict->package2));
  				} else {
@@ -35,7 +35,7 @@ index 5d2de3f..b7b52bd 100644
  							alpm_pkg_get_name(q->conflict->package1),
  							colstr->faint,
  							alpm_pkg_get_version(q->conflict->package1),
-@@ -508,7 +508,7 @@ void cb_question(void *ctx, alpm_question_t *question)
+@@ -509,7 +509,7 @@ void cb_question(void *ctx, alpm_question_t *question)
  							count));
  				list_display("     ", namelist, getcols());
  				printf("\n");
@@ -45,7 +45,7 @@ index 5d2de3f..b7b52bd 100644
  							"Do you want to skip the above packages for this upgrade?",
  							count));
 diff --git a/src/pacman/remove.c b/src/pacman/remove.c
-index 98f85de..645619b 100644
+index 1b3ce76..cc78e33 100644
 --- a/src/pacman/remove.c
 +++ b/src/pacman/remove.c
 @@ -140,7 +140,7 @@ int pacman_remove(alpm_list_t *targets)
@@ -58,7 +58,7 @@ index 98f85de..645619b 100644
  		goto cleanup;
  	}
 diff --git a/src/pacman/sync.c b/src/pacman/sync.c
-index 99712f4..03a307c 100644
+index fd05eff..4256b03 100644
 --- a/src/pacman/sync.c
 +++ b/src/pacman/sync.c
 @@ -199,7 +199,7 @@ static int sync_cleancache(int level)

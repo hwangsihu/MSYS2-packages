@@ -1,4 +1,4 @@
-From 4fdc4c16951ebda5327e969eaae53d296117ca29 Mon Sep 17 00:00:00 2001
+From 643a43ef98b9e032c198b63f862254f85f612394 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Sun, 23 May 2021 17:36:14 +0200
 Subject: [PATCH 21/N] Export CC and CXX variables explicitly
@@ -9,13 +9,13 @@ See https://github.com/msys2/MSYS2-packages/pull/2501
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/scripts/libmakepkg/buildenv.sh.in b/scripts/libmakepkg/buildenv.sh.in
-index 7410800..031ce49 100644
+index 0fd7c77..1fe9393 100644
 --- a/scripts/libmakepkg/buildenv.sh.in
 +++ b/scripts/libmakepkg/buildenv.sh.in
 @@ -42,5 +42,5 @@ prepare_buildenv() {
  	done
  
  	# ensure all necessary build variables are exported
--	export ${buildenv_vars[@]}
-+	export ${buildenv_vars[@]} CC CXX
+-	export ${buildenv_vars[@]} CHOST MAKEFLAGS
++	export ${buildenv_vars[@]} CHOST MAKEFLAGS CC CXX
  }

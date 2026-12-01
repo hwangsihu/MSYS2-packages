@@ -1,4 +1,4 @@
-From 8bdcffbf45a57229a161cf7fd8fac1706fc545d2 Mon Sep 17 00:00:00 2001
+From 17ba7549a6d2d29e4b57705b63dc05839e219db0 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Fri, 21 May 2021 22:55:24 +0200
 Subject: [PATCH 15/N] pacman/libalpm: ignore file conflicts for foo.exe ->
@@ -14,7 +14,7 @@ old package and ignore the conflict.
  1 file changed, 26 insertions(+)
 
 diff --git a/lib/libalpm/conflict.c b/lib/libalpm/conflict.c
-index 38d28c6..6b531fc 100644
+index 6bd6ada..0e7e7ab 100644
 --- a/lib/libalpm/conflict.c
 +++ b/lib/libalpm/conflict.c
 @@ -518,6 +518,32 @@ alpm_list_t *_alpm_db_find_fileconflicts(alpm_handle_t *handle,

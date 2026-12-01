@@ -1,0 +1,32 @@
+From 0656763a709d7ac5400288002311b23798f257e4 Mon Sep 17 00:00:00 2001
+From: Allan McRae <allan@archlinux.org>
+Date: Sat, 20 Dec 2025 19:37:17 +1000
+Subject: [PATCH 32/N] repo-add: prevent package file deletion with -R is
+ readding a package
+
+Using "repo-add -R" on a package file that was already present in the
+repo resulted in the package file being deleted. Given the package file
+was being readded to the repo, this was likely not the desired outcome.
+
+Fixes #294.
+
+Signed-off-by: Allan McRae <allan@archlinux.org>
+(cherry picked from commit 5ff7d06b5c63952b2e2e229b7bcdfe58d6c22306)
+---
+ scripts/repo-add.sh.in | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/scripts/repo-add.sh.in b/scripts/repo-add.sh.in
+index af10cfe..cb685c0 100644
+--- a/scripts/repo-add.sh.in
++++ b/scripts/repo-add.sh.in
+@@ -364,7 +364,8 @@ db_remove_entry() {
+ 		msg2 "$(gettext "Removing existing entry '%s'...")" \
+ 		"${pkgentry##*/}"
+ 
+-		if (( RMEXISTING )); then
++		# only remove file for repo-remove - it is handled separately for repo-add
++		if [[ $cmd == "repo-remove" ]] && (( RMEXISTING )); then
+ 			local oldfilename="$(sed -n '/^%FILENAME%$/ {n;p;q;}' "$pkgentry/desc")"
+ 			local oldfile="$repodir/$oldfilename"
+ 

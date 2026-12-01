@@ -1,21 +1,21 @@
-From 9d91ab906d427f87c5115211b11f0ebef364515c Mon Sep 17 00:00:00 2001
+From a74f833b0886186aa1f2eb39a0a9eb7f4fb513d6 Mon Sep 17 00:00:00 2001
 From: Christoph Reiter <reiter.christoph@gmail.com>
 Date: Fri, 21 May 2021 22:52:38 +0200
 Subject: [PATCH 11/N] Core update
 
 ---
  lib/libalpm/alpm.h      |   9 +++
- lib/libalpm/package.c   |  18 ++++++
+ lib/libalpm/package.c   |  18 +++++
  lib/libalpm/sync.c      |  25 +++++++
- src/pacman/sighandler.c |  16 ++++-
- src/pacman/sync.c       | 140 ++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 207 insertions(+), 1 deletion(-)
+ src/pacman/sighandler.c |  15 ++++
+ src/pacman/sync.c       | 148 ++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 215 insertions(+)
 
 diff --git a/lib/libalpm/alpm.h b/lib/libalpm/alpm.h
-index e7fc7bb..ee7b97c 100644
+index 8d573d6..8d41a6a 100644
 --- a/lib/libalpm/alpm.h
 +++ b/lib/libalpm/alpm.h
-@@ -2852,6 +2852,15 @@ int alpm_trans_release(alpm_handle_t *handle);
+@@ -2909,6 +2909,15 @@ int alpm_trans_release(alpm_handle_t *handle);
   * @return 0 on success, -1 on error (pm_errno is set accordingly)
   */
  int alpm_sync_sysupgrade(alpm_handle_t *handle, int enable_downgrade);
@@ -32,7 +32,7 @@ index e7fc7bb..ee7b97c 100644
  /** Add a package to the transaction.
   * If the package was loaded by alpm_pkg_load(), it will be freed upon
 diff --git a/lib/libalpm/package.c b/lib/libalpm/package.c
-index a294d63..eda22b1 100644
+index a7bccde..50529e2 100644
 --- a/lib/libalpm/package.c
 +++ b/lib/libalpm/package.c
 @@ -900,3 +900,21 @@ int _alpm_pkg_check_meta(alpm_pkg_t *pkg)
@@ -58,7 +58,7 @@ index a294d63..eda22b1 100644
 +}
 +#endif
 diff --git a/lib/libalpm/sync.c b/lib/libalpm/sync.c
-index 1653b4b..294a4b9 100644
+index c8db3b1..8e77d43 100644
 --- a/lib/libalpm/sync.c
 +++ b/lib/libalpm/sync.c
 @@ -197,7 +197,13 @@ static alpm_list_t *check_replacers(alpm_handle_t *handle, alpm_pkg_t *lpkg,
@@ -109,7 +109,7 @@ index 1653b4b..294a4b9 100644
  		const char *name)
  {
 diff --git a/src/pacman/sighandler.c b/src/pacman/sighandler.c
-index 3e869a3..fc2bac6 100644
+index 0655268..d13418d 100644
 --- a/src/pacman/sighandler.c
 +++ b/src/pacman/sighandler.c
 @@ -21,6 +21,10 @@
@@ -123,20 +123,18 @@ index 3e869a3..fc2bac6 100644
  #include <alpm.h>
  
  #include "conf.h"
-@@ -53,8 +57,11 @@ static void _reset_handler(int signum)
+@@ -51,6 +55,10 @@ static void _reset_handler(int signum)
   */
  static void soft_interrupt_handler(int signum)
  {
--	console_cursor_move_end();
 +#ifdef __MSYS__
 +	struct termios term;
 +#endif
++
+ 	console_cursor_move_end();
+ 	fflush(stdout);
  
-+	console_cursor_move_end();
- 	if(signum == SIGINT) {
- 		const char msg[] = "\nInterrupt signal received\n";
- 		xwrite(STDERR_FILENO, msg, ARRAYSIZE(msg) - 1);
-@@ -69,6 +76,13 @@ static void soft_interrupt_handler(int signum)
+@@ -68,6 +76,13 @@ static void soft_interrupt_handler(int signum)
  		return;
  	}
  	alpm_unlock(config->handle);
@@ -151,7 +149,7 @@ index 3e869a3..fc2bac6 100644
  	xwrite(STDOUT_FILENO, "\n", 1);
  	_Exit(128 + signum);
 diff --git a/src/pacman/sync.c b/src/pacman/sync.c
-index 95340db..99712f4 100644
+index 5220b66..fd05eff 100644
 --- a/src/pacman/sync.c
 +++ b/src/pacman/sync.c
 @@ -28,6 +28,12 @@
@@ -167,7 +165,7 @@ index 95340db..99712f4 100644
  #include <alpm.h>
  #include <alpm_list.h>
  
-@@ -699,8 +705,134 @@ cleanup:
+@@ -701,8 +707,134 @@ cleanup:
  	return ret;
  }
  
@@ -302,16 +300,24 @@ index 95340db..99712f4 100644
  	int retval = 0;
  	alpm_list_t *i;
  
-@@ -723,6 +855,14 @@ static int sync_trans(alpm_list_t *targets)
+@@ -725,6 +857,22 @@ static int sync_trans(alpm_list_t *targets)
  	}
  
  	if(config->op_s_upgrade) {
 +#ifdef __MSYS__
-+		if((retval = core_update(&found_core_updates))) {
-+			return retval;
-+		}
-+		if(found_core_updates) {
-+			return retval;
++		if (config->print || config->op_s_downloadonly || strcmp(config->rootdir, "/") != 0) {
++			if(alpm_sync_sysupgrade_core(config->handle, config->op_s_upgrade >= 2) == -1) {
++				pm_printf(ALPM_LOG_ERROR, "%s\n", alpm_strerror(alpm_errno(config->handle)));
++				trans_release();
++				return 1;
++			}
++		} else {
++			if((retval = core_update(&found_core_updates))) {
++				return retval;
++			}
++			if(found_core_updates) {
++				return retval;
++			}
 +		}
 +#endif
  		if(!config->print) {
